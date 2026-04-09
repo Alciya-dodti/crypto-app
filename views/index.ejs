@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Crypto Viewer</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(to right, #dfe9f3, #ffffff);
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    .box {
+      background: white;
+      padding: 25px;
+      width: 320px;
+      margin: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    select, input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Crypto Price</h2>
+
+    <form action="/get-price" method="POST">
+
+      <select name="symbol" onchange="showInput(this)">
+        <option value="BTC-USD">Bitcoin</option>
+        <option value="ETH-USD">Ethereum</option>
+        <option value="XRP-USD">XRP</option>
+        <option value="SOL-USD">Solana</option>
+        <option value="custom">Other</option>
+      </select>
+
+      <input type="text" name="customSymbol" id="customBox"
+        placeholder="Enter symbol (ADA-USD)" style="display:none;">
+
+      <button type="submit">Check Price</button>
+    </form>
+  </div>
+
+  <script>
+    function showInput(select) {
+      const box = document.getElementById("customBox");
+      box.style.display = select.value === "custom" ? "block" : "none";
+    }
+  </script>
+
+</body>
+</html>

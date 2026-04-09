@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Result</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(to right, #dfe9f3, #ffffff);
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      width: 320px;
+      margin: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .price {
+      font-size: 22px;
+      margin: 10px 0;
+      color: #333;
+    }
+
+    a {
+      text-decoration: none;
+      color: #4CAF50;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>📊 Crypto Details</h2>
+
+    <% if (error) { %>
+      <p><%= error %></p>
+    <% } else { %>
+      <p><strong>Symbol:</strong> <%= symbol %></p>
+      <p class="price">💲 <%= price %></p>
+      <p><strong>24h Price:</strong> <%= open %></p>
+      <p><strong>Volume:</strong> <%= volume %></p>
+    <% } %>
+
+    <br>
+    <a href="/">← Try another</a>
+  </div>
+
+</body>
+</html>
